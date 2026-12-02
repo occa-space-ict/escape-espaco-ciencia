@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Escape Espaço Ciência</title>
+<meta name="description" content="Proposta OCCA × Sebrae/PE: um escape room imersivo de 15 minutos sobre competências empreendedoras no pavilhão do Espaço Ciência." />
+<style>
+@font-face { font-family: 'Nunito Variable'; font-style: normal; font-display: swap; font-weight: 200 1000; src: url('./fontes/nunito.woff2') format('woff2-variations'); }
+:root {
+  --ground: #f5f1e8; --ground-deep: #ebe4d5; --surface: #fff; --muted: #faf7f1;
+  --line: #e7e0d2; --line-strong: #d3c9b6;
+  --ink: #1c2823; --ink-mid: #45524b; --ink-low: #5f6b64;
+  --noite: #16233a; --noite-2: #1f3150; --noite-3: #2b4168; --noite-ink: #e9eef6; --noite-low: #a3b1c6;
+  --acento: #24375a; --alerta: #d9711c; --alerta-soft: #fbeadb; --tela: #7fdcc6;
+  --s1: #2c5546; --co: #d9711c; --s2: #6d3fd0; --re: #8a6a2c; --dep: #5f6b64;
+  --hus: #c2410c; --hus-soft: #fcebdf; --hip: #7c3aed; --hip-soft: #efe7fd; --hck: #0f6b7c; --hck-soft: #dff0f2;
+  --t: 'Nunito Variable', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --b: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sombra: 0 2px 4px rgba(58, 44, 20, .06), 0 22px 44px -20px rgba(58, 44, 20, .3);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 var(--b); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, h4 { font-family: var(--t); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; }
+em { font-style: normal; }
+.wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+.kicker { font: 750 12.5px/1 var(--b); letter-spacing: .14em; text-transform: uppercase; color: var(--alerta); margin: 0 0 14px; }
+section { padding: 112px 0; position: relative; }
+.sec-titulo { font-weight: 850; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; max-width: 20ch; }
+.sec-titulo em { color: var(--acento); }
+.sec-lead { margin-top: 18px; max-width: 60ch; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-mid); }
+.escuro { background: var(--noite); color: var(--noite-ink); }
+.escuro .sec-titulo em { color: var(--tela); }
+.escuro .sec-lead { color: var(--noite-low); }
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform 1s var(--ease); }
+.rv.on { opacity: 1; transform: none; }
+.ilustrativo { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 99px; background: var(--alerta-soft); color: #8a4a12; font: 700 10.5px/1 var(--b); letter-spacing: .05em; text-transform: uppercase; vertical-align: middle; }
+
+/* ── navegação fixa ───────────────────────────────────────────────────── */
+.nav { position: fixed; top: 14px; left: 50%; translate: -50% 0; z-index: 50; display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.9); backdrop-filter: blur(12px); box-shadow: 0 1px 2px rgba(58,44,20,.05), 0 10px 28px -14px rgba(58,44,20,.3); opacity: 0; translate: -50% -12px; transition: opacity .5s var(--ease), translate .5s var(--ease); max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none; }
+.nav.vis { opacity: 1; translate: -50% 0; }
+.nav a { flex: none; height: 36px; display: grid; place-items: center; padding: 0 14px; border-radius: 99px; font: 700 13px/1 var(--t); color: var(--ink-mid); text-decoration: none; transition: background .3s, color .3s; }
+.nav a.ativo { background: var(--acento); color: #fff; }
+
+/* ── 1 · abertura ─────────────────────────────────────────────────────── */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 0 0 72px; overflow: hidden; background: var(--noite); color: #fff; }
+.hero-foto { position: absolute; inset: 0; background: url('./fotos/frente.jpg') center 50% / cover no-repeat; filter: grayscale(.25) contrast(1.05); transform: scale(1.08); animation: respira 18s ease-in-out infinite alternate; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,35,58,.25) 0%, rgba(22,35,58,.55) 45%, rgba(22,35,58,.96) 100%); }
+@keyframes respira { to { transform: scale(1.16) translateY(-1.5%); } }
+.hero .wrap { position: relative; z-index: 2; }
+.hero .kicker { color: #f3b27a; }
+.hero h1 { font-weight: 900; font-size: clamp(44px, 8vw, 112px); line-height: .98; letter-spacing: -0.035em; max-width: 13ch; }
+.hero h1 em { color: var(--tela); display: inline-block; }
+.hero h1 .risca { color: #fff; background: linear-gradient(var(--alerta), var(--alerta)) no-repeat 0 60% / 0% .09em; animation: risca 1.1s 1.2s var(--ease) forwards; }
+@keyframes risca { to { background-size: 100% .09em; } }
+.hero-sub { margin-top: 26px; max-width: 46ch; font-size: clamp(18px, 1.8vw, 23px); line-height: 1.45; color: #d6deea; }
+.hero-meta { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-meta span { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); font: 700 14px/1 var(--t); backdrop-filter: blur(6px); }
+.hero-meta b { color: var(--tela); font-size: 17px; }
+.rolar { position: absolute; z-index: 2; right: 32px; bottom: 32px; font: 650 12px/1 var(--b); letter-spacing: .12em; text-transform: uppercase; color: #c9d3e2; display: flex; align-items: center; gap: 10px; }
+.rolar i { width: 1px; height: 46px; background: linear-gradient(#fff, transparent); animation: desce 1.8s infinite; transform-origin: top; }
+@keyframes desce { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ── 2 · o espaço ─────────────────────────────────────────────────────── */
+.espaco-grade { margin-top: 48px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+.fotos { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 168px; gap: 10px; }
+.fotos figure { margin: 0; position: relative; overflow: hidden; border-radius: 14px; background: var(--ground-deep); }
+.fotos figure.alta { grid-row: span 2; }
+.fotos img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.fotos figure:hover img { transform: scale(1.05); }
+.fotos figcaption { position: absolute; left: 8px; bottom: 8px; padding: 5px 10px; border-radius: 99px; background: rgba(20,24,28,.74); color: #fff; font: 650 12px/1 var(--b); }
+.planta-card { background: var(--surface); border-radius: 18px; padding: 22px 22px 16px; box-shadow: var(--sombra); }
+.planta-card h3 { font-size: 19px; font-weight: 800; }
+.planta-card .nota { font-size: 13.5px; color: var(--ink-low); margin: 4px 0 10px; }
+.medidas { margin-top: 10px; display: grid; }
+.medidas button { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 10px 6px; border-top: 1px solid var(--line); border-radius: 6px; transition: background .25s; }
+.medidas button:hover, .medidas button.on { background: var(--muted); }
+.medidas i { width: 11px; height: 11px; border-radius: 3px; flex: none; transform: translateY(1px); }
+.medidas b { font: 750 15px/1.2 var(--t); }
+.medidas small { display: block; font: 500 12.5px/1.3 var(--b); color: var(--ink-low); }
+.medidas span { margin-left: auto; font: 750 15px/1 var(--t); color: var(--ink-mid); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* planta SVG */
+.planta { width: 100%; height: auto; display: block; }
+.planta .comodo { transition: fill .5s var(--ease), opacity .5s; }
+.planta text { font-family: var(--t); }
+.planta .rot { font-size: 12px; font-weight: 800; fill: var(--ink); }
+.planta .rot-sub { font-size: 10px; font-weight: 600; fill: var(--ink-low); }
+.planta .parede { fill: #3b3f3a; }
+.planta .rota { fill: none; stroke: var(--alerta); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.planta .rota-base { fill: none; stroke: rgba(217,113,28,.18); stroke-width: 3.5; stroke-dasharray: 2 7; stroke-linecap: round; }
+.planta .ponto { fill: var(--alerta); stroke: #fff; stroke-width: 2.5; }
+.planta [data-z] { transition: opacity .5s var(--ease), fill .5s; }
+.planta.foco [data-z] { opacity: .28; }
+.planta.foco [data-z].on { opacity: 1; }
+
+/* ── 3 · conceito ─────────────────────────────────────────────────────── */
+.conceito-faixa { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: c; }
+.etapa-c { position: relative; padding: 24px 22px 22px; border-radius: 18px; background: var(--noite-2); border: 1px solid rgba(255,255,255,.08); min-height: 230px; }
+.etapa-c .num { font: 900 54px/1 var(--t); color: rgba(255,255,255,.12); position: absolute; right: 16px; top: 12px; }
+.etapa-c svg { width: 34px; height: 34px; color: var(--tela); }
+.etapa-c h3 { margin-top: 18px; font-size: 23px; font-weight: 850; }
+.etapa-c p { margin: 8px 0 0; font-size: 15px; color: var(--noite-low); line-height: 1.5; }
+.etapa-c.quebra { background: linear-gradient(160deg, #6b3410, #3a1f0f); border-color: rgba(217,113,28,.5); animation: treme 4s infinite; }
+.etapa-c.quebra svg { color: #ffb36b; }
+.etapa-c.jeito { background: linear-gradient(160deg, #1f4a3d, #173528); }
+@keyframes treme { 0%, 88%, 100% { transform: none; } 90% { transform: translateX(-3px) rotate(-.4deg); } 92% { transform: translateX(3px) rotate(.4deg); } 94% { transform: translateX(-2px); } 96% { transform: translateX(1px); } }
+.armadilhas { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.armadilhas > span:first-child { font: 700 13px/1 var(--b); color: var(--noite-low); margin-right: 6px; }
+.armadilhas .chip { height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 99px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); font: 650 13.5px/1 var(--t); }
+
+/* ── 4 · a jornada (rolagem com planta fixa) ─────────────────────────── */
+.jornada { padding-bottom: 40px; }
+.tempo { margin-top: 40px; }
+.tempo-barra { display: flex; gap: 4px; height: 62px; }
+.tempo-barra > a { position: relative; border-radius: 12px; padding: 9px 12px; color: #fff; text-decoration: none; display: flex; flex-direction: column; justify-content: center; overflow: hidden; transition: transform .3s var(--ease), filter .3s; }
+.tempo-barra > a:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.tempo-barra b { font: 800 14.5px/1.15 var(--t); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tempo-barra small { font: 650 12px/1.2 var(--b); opacity: .9; white-space: nowrap; }
+.tb-fora { flex: 2.6; background: repeating-linear-gradient(135deg, #e7dfcf 0 8px, #f2ece1 8px 16px); color: var(--ink-mid) !important; border: 1px dashed var(--line-strong); }
+.tb-s1 { flex: 6; background: var(--s1); } .tb-co { flex: 1.5; background: var(--co); } .tb-s2 { flex: 6; background: var(--s2); } .tb-re { flex: 2; background: var(--re); }
+.tempo-regua { display: flex; justify-content: space-between; margin-top: 10px; font: 650 12.5px/1.3 var(--b); color: var(--ink-low); gap: 12px; }
+.tempo-regua b { color: var(--ink); }
+
+.scrolly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 64px; }
+.fixo { position: sticky; top: 76px; align-self: start; }
+.fixo .planta-card { padding: 18px 18px 12px; }
+.fixo-legenda { display: flex; align-items: center; gap: 10px; margin-top: 6px; font: 650 13px/1.3 var(--b); color: var(--ink-low); }
+.fixo-legenda b { font-family: var(--t); color: var(--ink); }
+.fixo-legenda .relogio { margin-left: auto; font: 800 20px/1 var(--t); color: var(--alerta); font-variant-numeric: tabular-nums; }
+.passos { display: grid; gap: 0; }
+.passo { min-height: 92vh; padding: 12vh 0; display: flex; flex-direction: column; justify-content: center; }
+.passo .etq { display: inline-flex; align-items: center; gap: 8px; font: 800 12.5px/1 var(--b); letter-spacing: .1em; text-transform: uppercase; }
+.passo .etq i { width: 12px; height: 12px; border-radius: 4px; }
+.passo h3 { margin-top: 12px; font-size: clamp(28px, 3vw, 40px); font-weight: 850; line-height: 1.08; }
+.passo > p { margin-top: 14px; color: var(--ink-mid); font-size: 17px; }
+.comp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.comp span { height: 30px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); font: 650 13px/1 var(--b); color: var(--ink-mid); }
+.comp span::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: var(--acento); }
+.comp-rot { margin-top: 18px; font: 700 11.5px/1 var(--b); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-low); }
+
+/* mock: tela escura dos equipamentos */
+.mock { margin-top: 22px; border-radius: 22px; padding: 12px; background: #1b1f23; box-shadow: 0 30px 60px -28px rgba(20,24,28,.6), inset 0 0 0 2px #2d3338; }
+.mock-tela { border-radius: 14px; padding: 18px; color: #eaf2f0; background: radial-gradient(120% 90% at 15% 0%, #1f3346 0%, #141b22 70%); }
+.mock-topo { display: flex; align-items: center; gap: 10px; font: 750 11px/1 var(--b); letter-spacing: .12em; text-transform: uppercase; color: var(--tela); margin-bottom: 12px; }
+.mock-topo .dir { margin-left: auto; color: #8fa3a7; letter-spacing: .04em; text-transform: none; font-weight: 650; }
+.mock h4 { font: 800 19px/1.2 var(--t); margin: 0 0 10px; }
+.ops { display: grid; gap: 7px; }
+.ops-2 { grid-template-columns: 1fr 1fr; } .ops-3 { grid-template-columns: 1fr 1fr 1fr; }
+.op { all: unset; box-sizing: border-box; cursor: pointer; border: 1.5px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); border-radius: 12px; padding: 11px 12px; transition: border-color .25s, background .25s; }
+.op:hover { border-color: rgba(127,220,198,.5); }
+.op b { display: block; font: 800 14.5px/1.2 var(--t); }
+.op small { display: block; margin-top: 3px; font: 500 12px/1.35 var(--b); color: #a9bcc0; }
+.op[aria-pressed='true'] { border-color: var(--tela); background: rgba(127,220,198,.12); }
+.op:focus-visible { outline: 2px solid var(--tela); outline-offset: 2px; }
+.mock-grupo + .mock-grupo { margin-top: 14px; }
+.mock-grupo > span { display: block; font: 700 11px/1 var(--b); letter-spacing: .08em; text-transform: uppercase; color: #8fa3a7; margin-bottom: 7px; }
+.creds { display: flex; flex-wrap: wrap; gap: 6px; }
+.cred { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 4px; border-radius: 99px; font: 750 12.5px/1 var(--t); background: rgba(255,255,255,.07); }
+.cred i { width: 22px; height: 22px; border-radius: 99px; display: grid; place-items: center; font-style: normal; font-size: 11px; color: #fff; }
+.cred--hus i { background: #e2601f; } .cred--hip i { background: #8b5cf6; } .cred--hck i { background: #1c8c9e; }
+.mock-rodape { margin-top: 14px; display: flex; align-items: center; gap: 10px; font: 600 12px/1.3 var(--b); color: #8fa3a7; }
+.mock-rodape .btn { margin-left: auto; height: 38px; padding: 0 16px; border-radius: 10px; background: var(--tela); color: #10241f; font: 800 14px/1 var(--t); display: inline-flex; align-items: center; }
+.check { display: inline-flex; align-items: center; gap: 8px; }
+.check i { width: 16px; height: 16px; border-radius: 4px; background: var(--tela); display: grid; place-items: center; color: #10241f; font: 900 11px/1 var(--t); font-style: normal; }
+
+/* sala 1: estações */
+.estacoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.est { border-radius: 10px; padding: 9px 10px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); min-height: 62px; }
+.est b { display: block; font: 800 12px/1.2 var(--t); color: var(--tela); }
+.est small { display: block; margin-top: 3px; font: 500 11.5px/1.3 var(--b); color: #c3d0d3; }
+.central { margin-top: 8px; border-radius: 12px; padding: 12px; background: rgba(127,220,198,.08); border: 1px solid rgba(127,220,198,.3); }
+.central > b { font: 800 12.5px/1 var(--t); letter-spacing: .04em; }
+.param { display: grid; grid-template-columns: 82px 1fr 34px; align-items: center; gap: 8px; margin-top: 8px; font: 650 12px/1 var(--b); color: #c3d0d3; }
+.param .barra { height: 8px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+.param .barra i { display: block; height: 100%; border-radius: 99px; background: var(--tela); width: 0; transition: width 1.4s var(--ease); }
+.param .barra i.baixo { background: #ffb36b; }
+.param em { text-align: right; font: 800 12px/1 var(--t); color: #fff; }
+
+/* corredor */
+.corredor-mock { margin-top: 22px; border-radius: 22px; overflow: hidden; background: #0d1014; color: #eee; position: relative; padding: 26px 22px; min-height: 300px; }
+.corredor-mock::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 46px); }
+.corredor-mock .mes { position: relative; font: 900 52px/1 var(--t); color: var(--alerta); font-variant-numeric: tabular-nums; }
+.corredor-mock .mes small { font: 700 13px/1 var(--b); color: #aaa; letter-spacing: .1em; text-transform: uppercase; margin-left: 8px; }
+.corredor-mock ul { position: relative; list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+.corredor-mock li { padding: 10px 12px; border-left: 3px solid var(--alerta); background: rgba(217,113,28,.1); border-radius: 0 10px 10px 0; font: 650 14.5px/1.35 var(--b); opacity: 0; transform: translateX(-10px); transition: opacity .5s, transform .6s var(--ease); }
+.corredor-mock li.on { opacity: 1; transform: none; }
+.corredor-mock .casa { position: absolute; right: 20px; top: 22px; width: 96px; height: 96px; }
+.corredor-mock .casa path { transition: transform 1s var(--ease), opacity 1s; transform-box: fill-box; transform-origin: center; }
+.corredor-mock.desanda .casa .tel { transform: rotate(-14deg) translate(4px, 6px); }
+.corredor-mock.desanda .casa .jan { opacity: .2; }
+.flash { position: absolute; inset: 0; background: var(--alerta); opacity: 0; pointer-events: none; }
+.corredor-mock.pisca .flash { animation: pisca .9s; }
+@keyframes pisca { 0%, 100% { opacity: 0; } 20% { opacity: .22; } 40% { opacity: 0; } 60% { opacity: .14; } }
+
+/* sala 2: mesa da decisão */
+.conselho { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.cons { border-radius: 12px; padding: 10px; background: rgba(255,255,255,.05); border-top: 3px solid; }
+.cons--hus { border-color: #e2601f; } .cons--hip { border-color: #8b5cf6; } .cons--hck { border-color: #1c8c9e; }
+.cons b { display: block; font: 800 12.5px/1.2 var(--t); }
+.cons small { display: block; margin-top: 4px; font: 500 11.5px/1.35 var(--b); color: #c3d0d3; }
+.fichas { margin-top: 12px; display: flex; align-items: center; gap: 10px; font: 700 12.5px/1 var(--b); color: #c3d0d3; }
+.fichas .pts { display: flex; gap: 4px; }
+.fichas .pts i { width: 13px; height: 13px; border-radius: 99px; background: #f4c66a; transition: background .3s, transform .3s var(--ease); }
+.fichas .pts i.usada { background: rgba(255,255,255,.12); transform: scale(.8); }
+.decis { margin-top: 10px; display: grid; gap: 8px; }
+.decisao { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,.04); }
+.decisao b { font: 750 13px/1.2 var(--t); }
+.decisao small { display: block; font: 500 11.5px/1.3 var(--b); color: #a9bcc0; }
+.ctr { display: flex; align-items: center; gap: 6px; }
+.ctr button { width: 30px; height: 30px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.22); background: none; color: #fff; font: 800 16px/1 var(--t); cursor: pointer; }
+.ctr button:disabled { opacity: .3; cursor: default; }
+.ctr output { width: 18px; text-align: center; font: 800 16px/1 var(--t); }
+.manchete { margin-top: 12px; padding: 14px; border-radius: 12px; background: #f3efe6; color: #1c1c1c; font-family: Georgia, 'Times New Roman', serif; }
+.manchete small { display: block; font: 700 10px/1 var(--b); letter-spacing: .14em; text-transform: uppercase; color: #8a6a2c; margin-bottom: 6px; }
+.manchete b { display: block; font: 700 18px/1.25 Georgia, serif; transition: opacity .3s; }
+.manchete span { display: block; margin-top: 5px; font: 400 13px/1.4 Georgia, serif; color: #4b4b4b; }
+
+/* resultado */
+.resultado { margin-top: 22px; background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: var(--sombra); }
+.resultado-topo { display: flex; align-items: center; gap: 12px; }
+.carimbo { width: 60px; height: 60px; border-radius: 99px; border: 3px solid var(--s2); color: var(--s2); display: grid; place-items: center; font: 900 11px/1.05 var(--t); text-align: center; transform: rotate(-12deg); flex: none; }
+.resultado-topo b { display: block; font: 850 18px/1.2 var(--t); }
+.resultado-topo small { color: var(--ink-low); font-size: 13px; }
+.barras { margin-top: 14px; display: grid; gap: 9px; }
+.br { display: grid; grid-template-columns: 110px 1fr 30px; gap: 10px; align-items: center; font: 650 13px/1 var(--b); color: var(--ink-mid); }
+.br .t { height: 10px; border-radius: 99px; background: var(--ground-deep); overflow: hidden; }
+.br .t i { display: block; height: 100%; width: 0; border-radius: 99px; transition: width 1.4s var(--ease); }
+.br em { font: 800 13px/1 var(--t); color: var(--ink); text-align: right; }
+.ata { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--muted); border: 1px solid var(--line); }
+.ata > b { font: 800 12px/1 var(--b); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-low); }
+.ata ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-mid); }
+.ata li { margin: 4px 0; }
+
+/* ── 5 · competências ────────────────────────────────────────────────── */
+.reguas { margin-top: 52px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.conj { background: var(--surface); border-radius: 18px; padding: 22px; box-shadow: var(--sombra); border-top: 5px solid; }
+.conj--real { border-color: var(--co); } .conj--plan { border-color: var(--s1); } .conj--poder { border-color: var(--s2); }
+.conj header { display: flex; align-items: baseline; gap: 8px; }
+.conj h3 { font-size: 22px; font-weight: 850; }
+.conj header small { margin-left: auto; font: 700 12px/1 var(--b); color: var(--ink-low); white-space: nowrap; }
+.conj ol { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.conj li { display: flex; gap: 10px; align-items: baseline; font: 650 15px/1.35 var(--t); }
+.conj li i { font: 800 12px/1 var(--b); color: var(--ink-low); font-style: normal; width: 20px; flex: none; }
+.conj .onde { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font: 500 13.5px/1.45 var(--b); color: var(--ink-mid); }
+.conj .onde b { color: var(--ink); }
+.arqs { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.arq { border-radius: 18px; padding: 20px 22px; display: flex; gap: 14px; align-items: flex-start; }
+.arq--hus { background: var(--hus-soft); } .arq--hip { background: var(--hip-soft); } .arq--hck { background: var(--hck-soft); }
+.arq .disco { width: 46px; height: 46px; border-radius: 99px; display: grid; place-items: center; color: #fff; flex: none; }
+.arq .disco svg { width: 24px; height: 24px; }
+.arq--hus .disco { background: var(--hus); } .arq--hip .disco { background: var(--hip); } .arq--hck .disco { background: var(--hck); }
+.arq h4 { font-size: 20px; font-weight: 850; }
+.arq--hus h4 { color: var(--hus); } .arq--hip h4 { color: var(--hip); } .arq--hck h4 { color: var(--hck); }
+.arq p { margin: 4px 0 0; font-size: 14.5px; color: var(--ink-mid); line-height: 1.45; }
+.formula { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font: 800 clamp(16px, 1.6vw, 20px)/1.2 var(--t); }
+.formula span { padding: 10px 16px; border-radius: 99px; background: var(--surface); box-shadow: 0 1px 2px rgba(58,44,20,.07); }
+.formula i { font-style: normal; color: var(--ink-low); }
+.formula .res { background: var(--acento); color: #fff; }
+
+/* ── 6 · operação ────────────────────────────────────────────────────── */
+.numeros { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.numero { border-radius: 18px; padding: 22px; background: var(--noite-2); border: 1px solid rgba(255,255,255,.08); }
+.numero b { display: block; font: 900 clamp(40px, 4.4vw, 60px)/1 var(--t); color: var(--tela); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.numero span { display: block; margin-top: 10px; font-size: 15px; color: var(--noite-low); line-height: 1.4; }
+.paralelo { margin-top: 28px; border-radius: 18px; padding: 22px; background: var(--noite-2); border: 1px solid rgba(255,255,255,.08); }
+.paralelo h4 { font-size: 17px; font-weight: 800; }
+.pistas { margin-top: 14px; display: grid; gap: 8px; }
+.pista { display: grid; grid-template-columns: 80px 1fr; gap: 12px; align-items: center; font: 700 12.5px/1 var(--b); color: var(--noite-low); }
+.pista .linha { position: relative; height: 30px; border-radius: 8px; background: rgba(255,255,255,.04); }
+.pista .bloco { position: absolute; top: 3px; bottom: 3px; border-radius: 6px; display: grid; place-items: center; font: 800 11.5px/1 var(--t); color: #fff; white-space: nowrap; overflow: hidden; }
+.missoes { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.missao { border-radius: 18px; padding: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); }
+.missao h4 { font-size: 18px; font-weight: 850; }
+.missao .arm { margin-top: 6px; font: 700 12px/1 var(--b); color: #f3b27a; letter-spacing: .04em; }
+.missao ul { margin: 12px 0 0; padding-left: 18px; font-size: 14px; color: var(--noite-low); }
+.missao li { margin: 3px 0; }
+
+/* ── 7 · entrega ─────────────────────────────────────────────────────── */
+.entrega-grade { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.bloco-e { background: var(--surface); border-radius: 18px; padding: 24px; box-shadow: var(--sombra); }
+.bloco-e h3 { font-size: 21px; font-weight: 850; }
+.bloco-e .nota { margin-top: 4px; font-size: 13.5px; color: var(--ink-low); }
+.entregaveis { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.entregaveis li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: 15px; color: var(--ink-mid); line-height: 1.45; }
+.entregaveis li b { color: var(--ink); font-family: var(--t); }
+.entregaveis li > i { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--acento); color: #fff; font: 800 13px/1 var(--t); font-style: normal; }
+.orc { margin-top: 14px; display: grid; gap: 9px; }
+.orc-l { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
+.orc-l b { font: 700 14.5px/1.25 var(--t); }
+.orc-l span { font: 800 14.5px/1 var(--t); font-variant-numeric: tabular-nums; }
+.orc-l small { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-low); margin-top: -2px; }
+.orc-l .t { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: var(--ground-deep); overflow: hidden; }
+.orc-l .t i { display: block; height: 100%; border-radius: 99px; background: var(--acento); width: 0; transition: width 1.4s var(--ease); }
+.orc-total { margin-top: 8px; padding-top: 12px; border-top: 2px solid var(--ink); display: flex; justify-content: space-between; font: 900 20px/1 var(--t); }
+.amp { border: 2px dashed var(--alerta); }
+.amp-tag { display: inline-block; font: 800 11px/1 var(--t); letter-spacing: .06em; text-transform: uppercase; color: var(--alerta); background: color-mix(in srgb, var(--alerta) 12%, transparent); border-radius: 99px; padding: 6px 10px; margin-bottom: 8px; }
+.amp-compara { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin: 16px 0 6px; }
+.amp-compara > div:not(.seta) { border-radius: 14px; padding: 14px; background: var(--ground-deep); display: grid; gap: 4px; }
+.amp-compara small { font: 700 12px/1 var(--b); color: var(--ink-low); }
+.amp-compara b { font: 900 22px/1.1 var(--t); }
+.amp-compara span { font-size: 13px; color: var(--ink-low); }
+.amp-compara .maior { background: color-mix(in srgb, var(--alerta) 14%, var(--ground-deep)); }
+.amp-compara .seta { font: 900 22px/1 var(--t); color: var(--alerta); }
+.amp .orc-total:not(.amp-final) { font-size: 16px; border-top-width: 1px; }
+.amp-final { margin-top: 4px; border-top: 0; padding-top: 4px; color: var(--alerta); }
+@media (max-width: 560px) { .amp-compara { grid-template-columns: 1fr; } .amp-compara .seta { transform: rotate(90deg); justify-self: center; } }
+.gantt { margin-top: 20px; }
+.gantt-cab, .gantt-l { display: grid; grid-template-columns: 210px repeat(8, 1fr); gap: 3px; align-items: center; }
+.gantt-cab span { font: 700 11.5px/1 var(--b); color: var(--ink-low); text-align: center; padding-bottom: 6px; }
+.gantt-l { margin-top: 3px; }
+.gantt-l > b { font: 650 13.5px/1.25 var(--t); padding-right: 8px; }
+.gantt-l > i { height: 24px; border-radius: 5px; background: var(--ground-deep); }
+.gantt-l > i.on { background: var(--acento); }
+.gantt-l > i.marco { background: var(--alerta); }
+.abertos { margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: var(--alerta-soft); }
+.abertos b { font: 800 13px/1 var(--b); letter-spacing: .06em; text-transform: uppercase; color: #8a4a12; }
+.abertos ul { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; color: #5a3410; }
+
+/* ── fim ─────────────────────────────────────────────────────────────── */
+.fim { text-align: center; padding: 140px 0; }
+.fim .sec-titulo { margin: 0 auto; max-width: 18ch; }
+.fim .sec-lead { margin: 18px auto 0; }
+.assinatura { margin-top: 40px; font: 700 13px/1.4 var(--b); color: var(--noite-low); letter-spacing: .08em; text-transform: uppercase; }
+
+/* ── telas menores ───────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  section { padding: 84px 0; }
+  .espaco-grade, .scrolly, .entrega-grade { grid-template-columns: 1fr; }
+  .conceito-faixa, .numeros { grid-template-columns: 1fr 1fr; }
+  .reguas, .arqs, .missoes { grid-template-columns: 1fr; }
+  .fixo { top: 58px; z-index: 5; background: var(--ground); padding-bottom: 8px; }
+  .fixo .planta-card { padding: 10px 12px 6px; }
+  .passo { min-height: auto; padding: 48px 0; }
+  .gantt-cab, .gantt-l { grid-template-columns: 130px repeat(8, 1fr); }
+  .nav a { padding: 0 10px; font-size: 12.5px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .conceito-faixa, .numeros { grid-template-columns: 1fr; }
+  .tempo-barra { height: auto; flex-wrap: wrap; }
+  .tempo-barra > a { flex: 1 1 45% !important; min-height: 54px; }
+  .tempo-regua { display: none; }
+  .fotos { grid-auto-rows: 120px; }
+  .estacoes, .conselho { grid-template-columns: 1fr 1fr; }
+  .ops-3 { grid-template-columns: 1fr; }
+  .rolar { display: none; }
+  #fixo-sub { display: none; }
+  .gantt-cab, .gantt-l { grid-template-columns: 96px repeat(8, 1fr); }
+  .gantt-l > b { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1; transform: none; }
+  .hero h1 .risca { background-size: 100% .09em; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-alvo" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.4" /><circle cx="12" cy="12" r="4.6" /><circle cx="12" cy="12" r="1" fill="currentColor" /></g>
+    <g id="i-mapa" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 6.4 9 4.2l6 2.2 5.4-2.2v13.4L15 19.8l-6-2.2-5.4 2.2Z" /><path d="M9 4.2v13.4M15 6.4v13.4" /></g>
+    <g id="i-alerta" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 21 19.6H3Z" /><path d="M12 10v4.4M12 17.2v.2" /></g>
+    <g id="i-rota" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2" /><circle cx="18" cy="6" r="2.2" /><path d="M8.2 18h7.3a3.3 3.3 0 0 0 0-6.6h-7a3.3 3.3 0 0 1 0-6.6h7.3" /></g>
+    <g id="i-chama" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.2c-3.9 0-6.7-2.6-6.7-6.2 0-3.3 2.3-5.1 3.7-7.6.3 1.9 1.1 3.1 2.4 3.7-.2-3.1 1-5.9 3.4-8 .1 3 1.6 4.9 2.9 6.7 1.1 1.5 1.9 3.1 1.9 5.2 0 3.6-3.6 6.2-7.6 6.2Z" /></g>
+    <g id="i-paleta" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6a8.4 8.4 0 1 0 0 16.8c1.2 0 1.8-.9 1.4-1.9-.5-1.2.3-2.5 1.6-2.5h1.8a3.6 3.6 0 0 0 3.6-3.6c0-4.8-3.8-8.8-8.4-8.8Z" /><circle cx="7.8" cy="11.2" r="1" fill="currentColor" /><circle cx="10.6" cy="7.6" r="1" fill="currentColor" /><circle cx="15" cy="7.8" r="1" fill="currentColor" /></g>
+    <g id="i-engr" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1" /><path d="M12 3.4v2.4M12 18.2v2.4M3.4 12h2.4M18.2 12h2.4M5.9 5.9l1.7 1.7M16.4 16.4l1.7 1.7M5.9 18.1l1.7-1.7M16.4 7.6l1.7-1.7" /></g>
+  </defs>
+</svg>
+
+<nav class="nav" id="nav" aria-label="Seções">
+  <a href="#espaco">O espaço</a><a href="#conceito">O conceito</a><a href="#jornada">A jornada</a><a href="#competencias">Competências</a><a href="#operacao">Operação</a><a href="#entrega">Entrega</a>
+</nav>
+
+<!-- 1 · abertura -->
+<header class="hero" id="topo">
+  <div class="hero-foto" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">Proposta de ativação · Espaço Ciência × Sebrae/PE · OCCA</p>
+    <h1>Os planos nunca saem como o <span class="risca">combinado.</span><br /><em>Dê outro jeito.</em></h1>
+    <p class="hero-sub">Um escape room imersivo de 15 minutos para escapar das armadilhas do mundo real usando as competências empreendedoras do Empretec e os arquétipos do Incubem.</p>
+    <div class="hero-meta">
+      <span><b>15</b> minutos</span><span><b>2</b> salas em paralelo</span><span><b>2–6</b> pessoas por grupo</span><span><b>8</b> semanas para entregar</span>
+    </div>
+  </div>
+  <div class="rolar" aria-hidden="true"><i></i>role</div>
+</header>
+
+<!-- 2 · o espaço -->
+<section id="espaco">
+  <div class="wrap">
+    <p class="kicker rv">1 · O espaço hoje</p>
+    <h2 class="sec-titulo rv">Um pavilhão de ilusões, <em>esperando uma nova história.</em></h2>
+    <p class="sec-lead rv">No Espaço Ciência, um pavilhão de concreto com murais de ilusão de ótica (listras, xadrez em vórtice, zigue-zague) e duas salas pequenas. Hoje está parado, com entulho em volta, piso gasto e painéis soltos. A proposta aproveita o que já existe: as ilusões viram parte do jogo.</p>
+    <div class="espaco-grade">
+      <div class="fotos rv">
+        <figure class="alta"><img src="./fotos/frente.jpg" alt="Fachada da frente com listras pretas e brancas e as portas de entrada e saída" loading="lazy" /><figcaption>Frente · entrada e saída</figcaption></figure>
+        <figure><img src="./fotos/lado.jpg" alt="Lateral com mural de xadrez em vórtice e a sala aberta" loading="lazy" /><figcaption>Lado · sala lateral</figcaption></figure>
+        <figure><img src="./fotos/fundo.jpg" alt="Fundo com mural em zigue-zague e porta de madeira do depósito" loading="lazy" /><figcaption>Fundo · depósito</figcaption></figure>
+        <figure><img src="./fotos/labirinto.jpg" alt="Interior da frente: corredor de painéis brancos e piso azul gasto" loading="lazy" /><figcaption>Dentro · o labirinto</figcaption></figure>
+        <figure><img src="./fotos/area-coberta.jpg" alt="Área externa coberta com mesa redonda branca e lousa preta" loading="lazy" /><figcaption>Área coberta</figcaption></figure>
+      </div>
+      <div class="planta-card rv">
+        <h3>A planta, nas medidas do levantamento</h3>
+        <p class="nota">Toque num espaço para destacá-lo. Fonte: levantamento do Espaço Ciência/SECTI.</p>
+        <div data-planta="espaco"></div>
+        <div class="medidas" id="medidas">
+          <button type="button" data-z="s1"><i style="background:var(--s1)"></i><span style="margin:0"><b>Frente</b><small>vira a Sala de Operação</small></span><span>4,01 × 3,56 m</span></button>
+          <button type="button" data-z="s2"><i style="background:var(--s2)"></i><span style="margin:0"><b>Lado · sala lateral</b><small>vira a Mesa da Decisão</small></span><span>4,49 × 3,70 m</span></button>
+          <button type="button" data-z="dep"><i style="background:var(--dep)"></i><span style="margin:0"><b>Fundo</b><small>vira a central técnica (som, luz, dados)</small></span><span>depósito</span></button>
+          <button type="button" data-z="area"><i style="background:var(--re)"></i><span style="margin:0"><b>Área externa coberta</b><small>painel de entrada e relatório</small></span><span>9,20 × 6,50 m</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · conceito -->
+<section id="conceito" class="escuro">
+  <div class="wrap">
+    <p class="kicker rv">2 · O conceito</p>
+    <h2 class="sec-titulo rv">Escapar das armadilhas <em>do mundo real.</em></h2>
+    <p class="sec-lead rv">O grupo recebe uma missão, monta um plano e o plano quebra. O jogo não é cumprir o combinado: é reagir quando ele falha. É o que o empreendedor faz todo dia, num negócio, num projeto ou na própria vida.</p>
+    <div class="conceito-faixa">
+      <article class="etapa-c rv"><span class="num">1</span><svg><use href="#i-alvo" /></svg><h3>A missão</h3><p>Um chamado contemporâneo: salvar um negócio, lançar um produto, organizar algo para a comunidade.</p></article>
+      <article class="etapa-c rv"><span class="num">2</span><svg><use href="#i-mapa" /></svg><h3>O plano</h3><p>Com recursos limitados (dinheiro, tempo, pessoas, reputação), o grupo traça a rota na sala de operação.</p></article>
+      <article class="etapa-c quebra rv"><span class="num">3</span><svg><use href="#i-alerta" /></svg><h3>A quebra</h3><p>O tempo passa e o que não se sustentou cobra a conta. A casa desanda.</p></article>
+      <article class="etapa-c jeito rv"><span class="num">4</span><svg><use href="#i-rota" /></svg><h3>Dar outro jeito</h3><p>Corrigir ou crescer: o grupo negocia entre si o que priorizar, porque não dá para fazer tudo.</p></article>
+    </div>
+    <div class="armadilhas rv">
+      <span>Armadilhas de hoje:</span>
+      <span class="chip">taxa do app de delivery</span><span class="chip">hype que não vira venda</span><span class="chip">boato que viraliza</span><span class="chip">bet e golpe</span><span class="chip">vaga falsa</span><span class="chip">procrastinação</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · a jornada -->
+<section id="jornada" class="jornada">
+  <div class="wrap">
+    <p class="kicker rv">3 · A jornada</p>
+    <h2 class="sec-titulo rv">15 minutos, duas salas, <em>um caminho.</em></h2>
+    <p class="sec-lead rv">O painel de entrada é feito na espera e não conta no tempo. Os mesmos parâmetros (dinheiro, tempo, pessoas, reputação) atravessam a experiência inteira: quem planeja bem chega à decisão com mais margem.</p>
+    <div class="tempo rv">
+      <div class="tempo-barra">
+        <a href="#p0" class="tb-fora"><b>Painel de entrada</b><small>na espera · até 3 min</small></a>
+        <a href="#p1" class="tb-s1"><b>Sala de Operação</b><small>6 min</small></a>
+        <a href="#p2" class="tb-co"><b>Corredor</b><small>1 min</small></a>
+        <a href="#p3" class="tb-s2"><b>Mesa da Decisão</b><small>6 min</small></a>
+        <a href="#p4" class="tb-re"><b>Resultado</b><small>2 min</small></a>
+      </div>
+      <div class="tempo-regua"><span>fora da contagem</span><span><b>0:00</b></span><span>6:00</span><span>7:00</span><span>13:00</span><span><b>15:00</b></span></div>
+    </div>
+
+    <div class="scrolly">
+      <div class="fixo">
+        <div class="planta-card">
+          <div data-planta="jornada"></div>
+          <div class="fixo-legenda"><b id="fixo-onde">Painel de entrada</b><span id="fixo-sub">área coberta</span><span class="relogio" id="relogio">–:––</span></div>
+        </div>
+      </div>
+
+      <div class="passos">
+        <!-- painel de entrada -->
+        <article class="passo" id="p0" data-passo="0">
+          <span class="etq" style="color:var(--re)"><i style="background:var(--re)"></i>Antes de entrar · na espera</span>
+          <h3>O painel de entrada monta o grupo</h3>
+          <p>Num painel touch na área coberta, enquanto o grupo anterior joga, cada grupo escolhe o formato, informa a idade (o nível vem calibrado por ela) e sorteia ou escolhe a missão. Cada pessoa recebe uma credencial de arquétipo.</p>
+          <div class="mock" data-mock="painel">
+            <div class="mock-tela">
+              <div class="mock-topo">Painel de entrada<span class="dir">toque para escolher</span></div>
+              <div class="mock-grupo"><span>Formato</span>
+                <div class="ops ops-2" data-grupo="formato">
+                  <button class="op" aria-pressed="true"><b>Grupo</b><small>de 2 a 6 pessoas, juntas</small></button>
+                  <button class="op" aria-pressed="false"><b>Dupla</b><small>duas pessoas, mesma missão</small></button>
+                </div>
+              </div>
+              <div class="mock-grupo"><span>Idade · o nível se ajusta sozinho</span>
+                <div class="ops ops-3" data-grupo="idade">
+                  <button class="op" aria-pressed="false"><b>11 a 14</b><small>Fundamental II</small></button>
+                  <button class="op" aria-pressed="true"><b>15 a 17</b><small>Ensino Médio</small></button>
+                  <button class="op" aria-pressed="false"><b>18+</b><small>professores, EJA</small></button>
+                </div>
+              </div>
+              <div class="mock-grupo"><span>Missão</span>
+                <div class="ops ops-3" data-grupo="missao">
+                  <button class="op" aria-pressed="true"><b>A lanchonete</b><small>salvar o negócio do bairro</small></button>
+                  <button class="op" aria-pressed="false"><b>A feira</b><small>lançar o produto da turma</small></button>
+                  <button class="op" aria-pressed="false"><b>O evento</b><small>reunir a comunidade</small></button>
+                </div>
+              </div>
+              <div class="mock-grupo"><span>Credenciais</span>
+                <div class="creds"><span class="cred cred--hus"><i>H</i>Ana · Hustler</span><span class="cred cred--hip"><i>H</i>Caio · Hipster</span><span class="cred cred--hck"><i>H</i>Bia · Hacker</span><span class="cred cred--hus"><i>H</i>Davi · Hustler</span><span class="cred cred--hck"><i>H</i>Lia · Hacker</span></div>
+              </div>
+              <div class="mock-rodape"><span class="check"><i>✓</i>Autorizo gravar o áudio da mesa</span><span class="btn">Entrar</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- sala 1 -->
+        <article class="passo" id="p1" data-passo="1">
+          <span class="etq" style="color:var(--s1)"><i style="background:var(--s1)"></i>Sala 1 · 6 minutos</span>
+          <h3>Sala de Operação: o plano</h3>
+          <p>Seis estações de tela nas paredes e um painel central. Cada estação vê só uma parte da informação ou do recurso. Por isso, ninguém resolve sozinho: o plano só fecha no painel central, quando o grupo troca o que sabe. Com dupla, cada pessoa opera três estações.</p>
+          <div class="mock">
+            <div class="mock-tela">
+              <div class="mock-topo">Missão · a lanchonete do bairro<span class="dir">5:12 restantes</span></div>
+              <div class="estacoes">
+                <div class="est"><b>Estação 1 · Caixa</b><small>R$ 4.200 no mês, aluguel vence dia 10</small></div>
+                <div class="est"><b>Estação 2 · Clientes</b><small>pedidos caíram 30% desde o app</small></div>
+                <div class="est"><b>Estação 3 · Equipe</b><small>2 cozinheiros, 1 atendente</small></div>
+                <div class="est"><b>Estação 4 · Fornecedor</b><small>contrato acaba em 2 meses</small></div>
+                <div class="est"><b>Estação 5 · Concorrência</b><small>nova lanchonete a 2 quadras</small></div>
+                <div class="est"><b>Estação 6 · Redes</b><small>a página não posta há 3 meses</small></div>
+              </div>
+              <div class="central">
+                <b>PAINEL CENTRAL · o plano do grupo</b>
+                <div class="param"><span>Dinheiro</span><span class="barra"><i data-w="62"></i></span><em>62</em></div>
+                <div class="param"><span>Tempo</span><span class="barra"><i data-w="48"></i></span><em>48</em></div>
+                <div class="param"><span>Pessoas</span><span class="barra"><i data-w="70"></i></span><em>70</em></div>
+                <div class="param"><span>Reputação</span><span class="barra"><i class="baixo" data-w="28"></i></span><em>28</em></div>
+              </div>
+            </div>
+          </div>
+          <p class="comp-rot">Competências em jogo</p>
+          <div class="comp"><span>Estabelecimento de metas</span><span>Busca de informações</span><span>Planejamento e monitoramento</span><span>Correr riscos calculados</span></div>
+        </article>
+
+        <!-- corredor -->
+        <article class="passo" id="p2" data-passo="2">
+          <span class="etq" style="color:var(--co)"><i style="background:var(--co)"></i>Corredor · até 60 segundos</span>
+          <h3>O tempo passa e a casa desanda</h3>
+          <p>No caminho entre as salas, montado com os painéis do labirinto que já existe, luz e som aceleram o tempo. O corredor mostra, em blocos, as consequências do que ficou fraco no plano. Cada grupo vê a sua própria sequência.</p>
+          <div class="corredor-mock" id="corredor">
+            <div class="flash"></div>
+            <svg class="casa" viewBox="0 0 96 96" aria-hidden="true"><path class="tel" d="M10 46 48 14l38 32" fill="none" stroke="#d9711c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M20 42v40h56V42" fill="none" stroke="#eee" stroke-width="4" /><path class="jan" d="M30 54h14v12H30zM54 54h12v28H54z" fill="#7fdcc6" /></svg>
+            <div class="mes"><span id="mes">Mês 0</span><small>tempo acelerado</small></div>
+            <ul>
+              <li>Mês 2 · o fornecedor não renovou: o cardápio encolhe</li>
+              <li>Mês 3 · a página continua parada: ninguém sabe das mudanças</li>
+              <li>Mês 5 · equipe sobrecarregada, um cozinheiro pede para sair</li>
+              <li>Mês 6 · a nota no app despenca para 3,1</li>
+            </ul>
+          </div>
+          <p class="comp-rot">Competências em jogo</p>
+          <div class="comp"><span>Persistência</span><span>Comprometimento</span><span>Exigência de qualidade e eficiência</span></div>
+        </article>
+
+        <!-- sala 2 -->
+        <article class="passo" id="p3" data-passo="3">
+          <span class="etq" style="color:var(--s2)"><i style="background:var(--s2)"></i>Sala 2 · 6 minutos</span>
+          <h3>Mesa da Decisão: dar outro jeito</h3>
+          <p>Na sala lateral, três conselheiros (um por arquétipo) apontam as lacunas e o que fazer. Os recursos não cobrem todas as sugestões: o grupo negocia entre si, em volta de uma mesa compartilhada, e move os parâmetros. Cada decisão muda a lacuna seguinte. A conversa é livre e o áudio da mesa é gravado.</p>
+          <div class="mock">
+            <div class="mock-tela">
+              <div class="mock-topo">Mesa da Decisão<span class="dir">experimente: distribua as fichas</span></div>
+              <div class="conselho">
+                <div class="cons cons--hus"><b>Conselheira Hustler</b><small>"Renegocie com o fornecedor e feche uma parceria."</small></div>
+                <div class="cons cons--hip"><b>Conselheiro Hipster</b><small>"Reconquiste os clientes: conte a mudança."</small></div>
+                <div class="cons cons--hck"><b>Conselheira Hacker</b><small>"Arrume a cozinha antes de crescer."</small></div>
+              </div>
+              <div class="fichas"><span>Recursos</span><span class="pts" id="pts"></span><span id="pts-txt">8 de 8</span></div>
+              <div class="decis" id="decis">
+                <div class="decisao"><div><b>Negociar e fazer parcerias</b><small>Hustler · fornecedor, preço, aliados</small></div><div class="ctr" data-k="hus"><button type="button" aria-label="Menos">−</button><output>0</output><button type="button" aria-label="Mais">+</button></div></div>
+                <div class="decisao"><div><b>Comunicar e reconquistar</b><small>Hipster · redes, vitrine, clientes</small></div><div class="ctr" data-k="hip"><button type="button" aria-label="Menos">−</button><output>0</output><button type="button" aria-label="Mais">+</button></div></div>
+                <div class="decisao"><div><b>Reorganizar a operação</b><small>Hacker · processo, equipe, cozinha</small></div><div class="ctr" data-k="hck"><button type="button" aria-label="Menos">−</button><output>0</output><button type="button" aria-label="Mais">+</button></div></div>
+              </div>
+              <div class="manchete" aria-live="polite"><small>A manchete do dia seguinte</small><b id="manchete-t">Distribua as fichas para ver o desfecho</b><span id="manchete-s">São 8 fichas para 3 frentes. Não dá para fazer tudo.</span></div>
+            </div>
+          </div>
+          <p class="comp-rot">Competências em jogo</p>
+          <div class="comp"><span>Persuasão e rede de contatos</span><span>Independência e autoconfiança</span><span>Busca de oportunidades e iniciativa</span><span>Correr riscos calculados</span></div>
+        </article>
+
+        <!-- resultado -->
+        <article class="passo" id="p4" data-passo="4">
+          <span class="etq" style="color:var(--re)"><i style="background:var(--re)"></i>Saída · 2 minutos</span>
+          <h3>O resultado sai na hora</h3>
+          <p>Na saída, o grupo recebe a manchete do desfecho e o resultado calculado pelos parâmetros, organizado pelas competências do Empretec e pelos arquétipos usados. Depois, a transcrição da mesa vira uma ata com os pontos fortes da equipe, enviada ao professor como evidência.</p>
+          <div class="resultado">
+            <div class="resultado-topo"><span class="carimbo">MISSÃO<br />CUMPRIDA</span><div><b>Grupo 14 · A lanchonete do bairro</b><small>Ensino Médio · 5 pessoas · Escola Estadual (ilustrativo)</small></div></div>
+            <div class="barras">
+              <div class="br"><span>Realização</span><span class="t"><i data-w="72" style="background:var(--co)"></i></span><em>72</em></div>
+              <div class="br"><span>Planejamento</span><span class="t"><i data-w="58" style="background:var(--s1)"></i></span><em>58</em></div>
+              <div class="br"><span>Poder</span><span class="t"><i data-w="81" style="background:var(--s2)"></i></span><em>81</em></div>
+            </div>
+            <div class="ata">
+              <b>Ata da equipe · a partir da gravação</b>
+              <ul>
+                <li>O grupo mudou de estratégia depois da quebra, sem perder a meta (persistência).</li>
+                <li>Houve divergência sobre cortar a equipe e o grupo chegou a um acordo em 2 minutos (persuasão).</li>
+                <li>As decisões combinaram frentes dos três arquétipos (nexialismo).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · competências -->
+<section id="competencias" style="background:var(--ground-deep)">
+  <div class="wrap">
+    <p class="kicker rv">4 · O que se desenvolve</p>
+    <h2 class="sec-titulo rv">A régua do Sebrae, <em>no jeito de cada um.</em></h2>
+    <p class="sec-lead rv">A experiência é medida pelas 10 características do comportamento empreendedor do Empretec, a língua oficial do Sebrae. Os arquétipos do Incubem mostram de que jeito cada pessoa as manifesta. Nenhum arquétipo é melhor: a saída só aparece quando os três se combinam.</p>
+    <div class="reguas">
+      <article class="conj conj--real rv"><header><h3>Realização</h3><small>5 características</small></header>
+        <ol><li><i>01</i>Busca de oportunidades e iniciativa</li><li><i>02</i>Persistência</li><li><i>03</i>Comprometimento</li><li><i>04</i>Exigência de qualidade e eficiência</li><li><i>05</i>Correr riscos calculados</li></ol>
+        <p class="onde"><b>Onde aparece:</b> no corredor (persistência, comprometimento) e na Mesa da Decisão (iniciativa, risco).</p></article>
+      <article class="conj conj--plan rv"><header><h3>Planejamento</h3><small>3 características</small></header>
+        <ol><li><i>06</i>Estabelecimento de metas</li><li><i>07</i>Busca de informações</li><li><i>08</i>Planejamento e monitoramento sistemáticos</li></ol>
+        <p class="onde"><b>Onde aparece:</b> na Sala de Operação, nas seis estações e no painel central.</p></article>
+      <article class="conj conj--poder rv"><header><h3>Poder</h3><small>2 características</small></header>
+        <ol><li><i>09</i>Persuasão e rede de contatos</li><li><i>10</i>Independência e autoconfiança</li></ol>
+        <p class="onde"><b>Onde aparece:</b> na negociação entre os participantes, na Mesa da Decisão.</p></article>
+    </div>
+    <div class="arqs">
+      <article class="arq arq--hus rv"><span class="disco"><svg><use href="#i-chama" /></svg></span><div><h4>Hustler</h4><p>Articula, convence e negocia. Faz a ponte com pessoas, parceiros e recursos.</p></div></article>
+      <article class="arq arq--hip rv"><span class="disco"><svg><use href="#i-paleta" /></svg></span><div><h4>Hipster</h4><p>Cria, comunica e dá forma. Cuida da experiência e da história contada.</p></div></article>
+      <article class="arq arq--hck rv"><span class="disco"><svg><use href="#i-engr" /></svg></span><div><h4>Hacker</h4><p>Estrutura, resolve e faz funcionar. Cuida do processo e dos números.</p></div></article>
+    </div>
+    <div class="formula rv"><span>ação na tela ou na mesa</span><i>→</i><span>comportamento Empretec</span><i>+</i><span>arquétipo</span><i>→</i><span class="res">evidência do grupo</span></div>
+  </div>
+</section>
+
+<!-- 6 · operação -->
+<section id="operacao" class="escuro">
+  <div class="wrap">
+    <p class="kicker rv">5 · Operação</p>
+    <h2 class="sec-titulo rv">Duas salas, <em>dois grupos ao mesmo tempo.</em></h2>
+    <p class="sec-lead rv">Manter as duas salas separadas é o que dobra a capacidade: enquanto um grupo decide na Sala 2, o seguinte já planeja na Sala 1. Unificar num vão só exigiria obra e cortaria o público pela metade.</p>
+    <div class="numeros">
+      <div class="numero rv"><b>~7 min</b><span>entre um grupo e o próximo</span></div>
+      <div class="numero rv"><b>~8</b><span>grupos por hora</span></div>
+      <div class="numero rv"><b>até 48</b><span>pessoas por hora, com grupos de 6</span></div>
+      <div class="numero rv"><b>3</b><span>missões no lançamento, com o nível ajustado pela idade</span></div>
+    </div>
+    <div class="paralelo rv">
+      <h4>Uma hora de visita escolar</h4>
+      <div class="pistas" id="pistas"></div>
+    </div>
+    <div class="missoes">
+      <article class="missao rv"><h4>A lanchonete do bairro</h4><p class="arm">Armadilha: taxa do app de delivery</p><ul><li>o app passa a cobrar 30%</li><li>o cozinheiro falta</li><li>um concorrente abre ao lado</li></ul></article>
+      <article class="missao rv"><h4>A feira da turma</h4><p class="arm">Armadilha: hype que não vira venda</p><ul><li>o influenciador cancela</li><li>um comentário negativo viraliza</li><li>o estoque atrasa</li></ul></article>
+      <article class="missao rv"><h4>O evento da comunidade</h4><p class="arm">Armadilha: o boato que corre</p><ul><li>fake news sobre o evento</li><li>previsão de chuva</li><li>o patrocinador sai</li></ul></article>
+    </div>
+    <p class="rv" style="margin-top:14px;font-size:13px;color:var(--noite-low)"><span class="ilustrativo">ilustrativo</span> As missões e as quebras serão fechadas com o Sebrae/PE na primeira semana. Cada missão tem quebras sorteadas, para que um grupo possa voltar e viver outra história.</p>
+  </div>
+</section>
+
+<!-- 7 · entrega -->
+<section id="entrega">
+  <div class="wrap">
+    <p class="kicker rv">6 · O que a OCCA entrega</p>
+    <h2 class="sec-titulo rv">Método e ativação, <em>em 8 semanas.</em></h2>
+    <p class="sec-lead rv">A OCCA oferece o método e entrega o espaço funcionando, com equipe técnica própria, num investimento de cerca de R$ 230 mil a partir da assinatura do contrato.</p>
+    <div class="entrega-grade">
+      <div class="bloco-e rv">
+        <h3>Entregáveis</h3>
+        <ul class="entregaveis">
+          <li><i>1</i><span><b>Método:</b> roteiro das 3 missões, quebras, régua Empretec × arquétipos e critérios de cálculo do resultado.</span></li>
+          <li><i>2</i><span><b>Espaço:</b> recuperação leve do pavilhão, cenografia das duas salas e do corredor, central técnica no depósito.</span></li>
+          <li><i>3</i><span><b>Tecnologia:</b> painel de entrada, 6 estações e painel central, mesa compartilhada, telão dos conselheiros, luz e som do corredor, gravação do áudio da mesa.</span></li>
+          <li><i>4</i><span><b>Software:</b> o jogo, o resultado na hora e o relatório do grupo com a ata dos pontos fortes.</span></li>
+          <li><i>5</i><span><b>Pessoas:</b> formação dos mediadores do Espaço Ciência e manual de operação.</span></li>
+          <li><i>6</i><span><b>Piloto:</b> sessões de teste com escolas e relatório de abertura.</span></li>
+        </ul>
+      </div>
+      <div class="bloco-e rv">
+        <h3>Investimento estimado</h3>
+        <p class="nota">Estimativa inicial, a confirmar com orçamentos de fornecedores.</p>
+        <div class="orc" id="orc"></div>
+        <div class="orc-total"><span>Total</span><span>R$ 230 mil</span></div>
+      </div>
+    </div>
+    <div class="bloco-e rv" style="margin-top:20px">
+      <h3>Cronograma</h3>
+      <p class="nota">Semanas a partir da assinatura do contrato.</p>
+      <div class="gantt" id="gantt"></div>
+      <div class="abertos">
+        <b>A combinar com Sebrae/PE e Espaço Ciência</b>
+        <ul>
+          <li>Quem assume a recuperação do piso e da estrutura do pavilhão.</li>
+          <li>Quem opera o espaço depois da entrega (mediadores) e em que horários.</li>
+          <li>Autorização de gravação do áudio pelas escolas (LGPD, menores de idade).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bloco-e amp rv" style="margin-top:20px">
+      <div class="amp-cab">
+        <div>
+          <span class="amp-tag">Opcional · mediante visita técnica</span>
+          <h3>Opção ampliada: grupos de até 10 pessoas</h3>
+          <p class="nota">Para turmas maiores, a Sala de Operação passa de 6 para 10 postos e a Mesa da Decisão cresce junto. A visita técnica confirma se as salas comportam 10 pessoas com conforto e segurança antes de fechar o valor.</p>
+        </div>
+      </div>
+      <div class="amp-compara">
+        <div><small>Proposta base</small><b>R$ 230 mil</b><span>2 a 6 pessoas · até 48 por hora</span></div>
+        <div class="seta" aria-hidden="true">→</div>
+        <div class="maior"><small>Proposta ampliada</small><b>R$ 300 mil</b><span>até 10 pessoas · até 80 por hora</span></div>
+      </div>
+      <div class="orc" id="orc-amp"></div>
+      <div class="orc-total"><span>Acréscimo</span><span>+ R$ 70 mil</span></div>
+      <div class="orc-total amp-final"><span>Total ampliado</span><span>R$ 300 mil</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- fim -->
+<section class="escuro fim">
+  <div class="wrap">
+    <h2 class="sec-titulo rv">No mundo real, o plano quebra. <em>Aqui, a gente treina o outro jeito.</em></h2>
+    <p class="sec-lead rv">Um espaço parado vira o lugar onde estudantes de Pernambuco praticam, em 15 minutos, o comportamento empreendedor que o Sebrae ensina.</p>
+    <p class="assinatura rv">OCCA · Proposta para o Sebrae/PE · Educação Empreendedora</p>
+  </div>
+</section>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // ── planta em SVG (1 m = 30 px) ──────────────────────────────────────
+  const PLANTA = `
+  <svg class="planta" viewBox="0 0 640 400" role="img" aria-label="Planta do pavilhão e da área coberta">
+    <defs>
+      <pattern id="xad" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#efe9fb"/><rect width="8" height="8" fill="#d9cdf6"/><rect x="8" y="8" width="8" height="8" fill="#d9cdf6"/></pattern>
+      <pattern id="tij" width="14" height="8" patternUnits="userSpaceOnUse"><rect width="14" height="8" fill="#efe3d0"/><path d="M0 8h14M7 0v4M0 4h14M14 4v4" stroke="#e0cfb4" stroke-width="1"/></pattern>
+    </defs>
+    <!-- área coberta 6,50 × 9,20 -->
+    <g data-z="area"><rect class="comodo" x="22" y="62" width="195" height="276" rx="4" fill="url(#tij)" stroke="#c9b38d" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="80" cy="140" r="26" fill="#fff" stroke="#d8cfbd"/><circle cx="120" cy="270" r="26" fill="#fff" stroke="#d8cfbd"/>
+      <rect x="26" y="180" width="6" height="120" fill="#2a2a2a"/>
+      <rect x="176" y="186" width="22" height="16" rx="3" fill="#1b1f23"/><rect x="179" y="189" width="16" height="10" rx="1" fill="#7fdcc6"/>
+      <text class="rot" x="40" y="84">Área coberta</text><text class="rot-sub" x="40" y="98">9,20 × 6,50 m · painel e relatório</text>
+    </g>
+    <!-- pavilhão: frente em x=300, fundo em x=616 -->
+    <g data-z="s1"><rect class="comodo" x="305" y="155" width="93" height="111" fill="#dde9e3"/><text class="rot" x="312" y="176">Sala 1</text><text class="rot-sub" x="312" y="189">Operação</text>
+      <g fill="#2c5546"><rect x="309" y="226" width="12" height="7" rx="2"/><rect x="336" y="258" width="12" height="5" rx="2"/><rect x="366" y="258" width="12" height="5" rx="2"/><rect x="336" y="158" width="12" height="5" rx="2"/><rect x="366" y="158" width="12" height="5" rx="2"/><rect x="389" y="190" width="6" height="40" rx="2"/></g>
+      <rect x="342" y="200" width="30" height="20" rx="3" fill="#2c5546" opacity=".55"/>
+    </g>
+    <g data-z="co"><rect class="comodo" x="400" y="155" width="25" height="111" fill="#fbe1c8"/><text class="rot-sub" x="0" y="0" transform="translate(416 250) rotate(-90)">corredor</text></g>
+    <g data-z="s2"><rect class="comodo" x="430" y="155" width="135" height="111" fill="url(#xad)"/><text class="rot" x="438" y="176">Sala 2</text><text class="rot-sub" x="438" y="189">Mesa da Decisão</text>
+      <circle cx="505" cy="215" r="24" fill="#fff" stroke="#6d3fd0" stroke-width="2"/><rect x="474" y="252" width="62" height="6" rx="2" fill="#6d3fd0" opacity="0" />
+      <rect x="560" y="182" width="5" height="60" rx="2" fill="#6d3fd0"/>
+    </g>
+    <g data-z="dep"><rect class="comodo" x="570" y="155" width="41" height="111" fill="#e4e2dc"/><text class="rot-sub" x="0" y="0" transform="translate(594 246) rotate(-90)">central técnica</text></g>
+    <!-- paredes -->
+    <g class="parede">
+      <rect x="300" y="150" width="316" height="5"/>
+      <rect x="300" y="155" width="5" height="12"/><rect x="300" y="193" width="5" height="33"/><rect x="300" y="250" width="5" height="21"/>
+      <rect x="305" y="266" width="125" height="5"/><rect x="560" y="266" width="56" height="5"/>
+      <rect x="611" y="155" width="5" height="111"/>
+      <rect x="398" y="155" width="2" height="78"/><rect x="425" y="155" width="5" height="50"/><rect x="425" y="229" width="5" height="37"/>
+      <rect x="565" y="155" width="5" height="48"/><rect x="565" y="229" width="5" height="37"/>
+    </g>
+    <text class="rot-sub" x="270" y="184" text-anchor="end">entrada</text><text class="rot-sub" x="270" y="242" text-anchor="end">saída</text>
+    <text class="rot-sub" x="495" y="286" text-anchor="middle">lado aberto · sala lateral</text>
+    <!-- cotas -->
+    <g stroke="#9a9384" stroke-width="1" fill="#6b665b" font-size="10" font-family="system-ui"><path d="M305 132h120M305 128v8M425 128v8M430 132h135M430 128v8M565 128v8"/><text x="365" y="126" text-anchor="middle" stroke="none">4,01 m</text><text x="497" y="126" text-anchor="middle" stroke="none">4,49 m</text>
+      <path d="M626 155v111M622 155h8M622 266h8"/><text x="0" y="0" transform="translate(640 211) rotate(-90)" text-anchor="middle" stroke="none">3,70 m</text></g>
+    <!-- rota -->
+    <path class="rota-base" d="M187 205 C 230 200, 260 180, 298 180 L 340 186 C 370 190, 385 220, 410 222 L 440 217 C 470 210, 505 245, 505 268 L 505 300 C 505 330, 400 340, 300 330 C 250 324, 225 300, 205 280"/>
+    <path class="rota" id="rota" d="M187 205 C 230 200, 260 180, 298 180 L 340 186 C 370 190, 385 220, 410 222 L 440 217 C 470 210, 505 245, 505 268 L 505 300 C 505 330, 400 340, 300 330 C 250 324, 225 300, 205 280"/>
+    <circle class="ponto" id="ponto" r="7" cx="187" cy="205"/>
+  </svg>`;
+  $$('[data-planta]').forEach((el) => { el.innerHTML = PLANTA; });
+  // na planta da seção 1 não há rota
+  const pEsp = $('[data-planta="espaco"] svg');
+  $$('.rota, .rota-base, .ponto', pEsp).forEach((n) => n.remove());
+
+  // destaque por espaço (seção 1)
+  const medidas = $('#medidas');
+  function destacar(svg, zonas) {
+    svg.classList.toggle('foco', !!zonas);
+    $$('[data-z]', svg).forEach((g) => g.classList.toggle('on', !!zonas && zonas.includes(g.dataset.z)));
+  }
+  medidas.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const on = !b.classList.contains('on');
+    $$('button', medidas).forEach((x) => x.classList.toggle('on', on && x === b));
+    destacar(pEsp, on ? [b.dataset.z] : null);
+  });
+  $$('[data-z]', pEsp).forEach((g) => g.addEventListener('click', () => $(`button[data-z="${g.dataset.z}"]`, medidas)?.click()));
+
+  // ── jornada: planta fixa acompanha a rolagem ─────────────────────────
+  const pJor = $('[data-planta="jornada"] svg');
+  const rota = $('#rota', pJor), ponto = $('#ponto', pJor);
+  const L = rota.getTotalLength();
+  rota.style.strokeDasharray = L; rota.style.strokeDashoffset = L;
+  rota.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)';
+  // fração da rota mais perto de um ponto da planta (deixa o ponto dentro da sala)
+  const fracPerto = (x, y) => { let melhor = 0, dMin = Infinity; for (let k = 0; k <= 600; k++) { const q = rota.getPointAtLength(L * k / 600); const d = (q.x - x) ** 2 + (q.y - y) ** 2; if (d < dMin) { dMin = d; melhor = k / 600; } } return melhor; };
+  const PASSOS = [
+    { vb: [0, 40, 640, 320], z: ['area'], f: 0, onde: 'Painel de entrada', sub: 'área coberta · na espera', t: 'na espera' },
+    { vb: [282, 112, 360, 216], z: ['s1'], f: 0.27, onde: 'Sala de Operação', sub: 'frente · 4,01 × 3,56 m', t: '0:00' },
+    { vb: [282, 112, 360, 216], z: ['co'], f: 0.36, onde: 'Corredor', sub: 'painéis do labirinto', t: '6:00' },
+    { vb: [282, 112, 360, 216], z: ['s2'], f: fracPerto(472, 226), onde: 'Mesa da Decisão', sub: 'lateral · 4,49 × 3,70 m', t: '7:00' },
+    { vb: [0, 40, 640, 320], z: ['area'], f: 1, onde: 'Resultado e relatório', sub: 'de volta à área coberta', t: '13:00' },
+  ];
+  let fAtual = -1, anim = null, vbAtual = [0, 0, 640, 400], animVb = null;
+  function zoomPlanta(alvo) {
+    const de = [...vbAtual], t0 = performance.now();
+    cancelAnimationFrame(animVb);
+    const passo = (now) => {
+      const k = Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - k, 3);
+      vbAtual = de.map((d, j) => d + (alvo[j] - d) * e);
+      pJor.setAttribute('viewBox', vbAtual.join(' '));
+      if (k < 1) animVb = requestAnimationFrame(passo);
+    };
+    animVb = requestAnimationFrame(passo);
+  }
+  function irPasso(i) {
+    const p = PASSOS[i];
+    destacar(pJor, p.z);
+    $('#fixo-onde').textContent = p.onde; $('#fixo-sub').textContent = p.sub; $('#relogio').textContent = p.t;
+    rota.style.strokeDashoffset = L * (1 - p.f);
+    // o ponto corre pela rota até a fração do passo
+    const de = fAtual < 0 ? 0 : fAtual, para = p.f, t0 = performance.now();
+    cancelAnimationFrame(anim);
+    const passo = (now) => {
+      const k = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+      const pt = rota.getPointAtLength(L * (de + (para - de) * e));
+      ponto.setAttribute('cx', pt.x); ponto.setAttribute('cy', pt.y);
+      if (k < 1) anim = requestAnimationFrame(passo);
+    };
+    anim = requestAnimationFrame(passo);
+    fAtual = p.f;
+    zoomPlanta(p.vb);
+    if (i === 1) $$('#p1 .barra i').forEach((b) => { b.style.width = b.dataset.w + '%'; });
+    if (i === 2) corredor();
+    if (i === 4) $$('#p4 .t i').forEach((b) => { b.style.width = b.dataset.w + '%'; });
+  }
+  const obsPasso = new IntersectionObserver((ents) => {
+    for (const e of ents) if (e.isIntersecting) irPasso(+e.target.dataset.passo);
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  $$('.passo').forEach((p) => obsPasso.observe(p));
+  irPasso(0);
+
+  // corredor: o tempo acelera e a casa desanda
+  let corrT = [];
+  function corredor() {
+    corrT.forEach(clearTimeout); corrT = [];
+    const box = $('#corredor'), itens = $$('li', box), mes = $('#mes');
+    box.classList.remove('desanda', 'pisca'); itens.forEach((li) => li.classList.remove('on'));
+    let m = 0;
+    const tique = () => { m++; mes.textContent = 'Mês ' + m; if (m < 6) corrT.push(setTimeout(tique, 420)); };
+    corrT.push(setTimeout(tique, 300));
+    itens.forEach((li, i) => corrT.push(setTimeout(() => { li.classList.add('on'); box.classList.remove('pisca'); void box.offsetWidth; box.classList.add('pisca'); }, 600 + i * 650)));
+    corrT.push(setTimeout(() => box.classList.add('desanda'), 600 + itens.length * 650));
+  }
+
+  // painel de entrada: escolhas
+  $$('[data-grupo]').forEach((g) => g.addEventListener('click', (e) => {
+    const b = e.target.closest('.op'); if (!b) return;
+    $$('.op', g).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+
+  // mesa da decisão: 8 fichas para 3 frentes
+  const TOTAL = 8, MAX = 5, v = { hus: 0, hip: 0, hck: 0 };
+  const pts = $('#pts');
+  pts.innerHTML = '<i></i>'.repeat(TOTAL);
+  function desfecho() {
+    const { hus, hip, hck } = v, usado = hus + hip + hck;
+    if (!usado) return ['Distribua as fichas para ver o desfecho', 'São 8 fichas para 3 frentes. Não dá para fazer tudo.'];
+    if (usado < TOTAL) return ['A decisão ainda está em aberto…', `Faltam ${TOTAL - usado} fichas. Recurso parado também é decisão.`];
+    if (hus >= 2 && hip >= 2 && hck >= 2) return ['Lanchonete do bairro volta a lotar e abre segundo turno', 'Parceria com o fornecedor, clientes de volta e cozinha que dá conta: as três frentes juntas.'];
+    if (hck === 0) return ['Pedidos voltam, mas a cozinha não dá conta', 'A campanha funcionou, a operação não acompanhou: atrasos viram reclamação.'];
+    if (hip === 0) return ['Cozinha nova, salão vazio', 'A operação melhorou, mas ninguém ficou sabendo da mudança.'];
+    if (hus === 0) return ['Fornecedor não renova e o cardápio encolhe', 'Sem negociar, a melhor cozinha do bairro ficou sem insumo.'];
+    return ['Lanchonete atravessa o mês, mas sem fôlego', 'Uma frente ficou fraca demais: a próxima lacuna chega maior.'];
+  }
+  function pintarMesa() {
+    const usado = v.hus + v.hip + v.hck;
+    $$('i', pts).forEach((i, k) => i.classList.toggle('usada', k < usado));
+    $('#pts-txt').textContent = `${TOTAL - usado} de ${TOTAL}`;
+    $$('#decis .ctr').forEach((c) => {
+      const k = c.dataset.k, [menos, mais] = $$('button', c);
+      $('output', c).textContent = v[k];
+      menos.disabled = v[k] === 0; mais.disabled = v[k] >= MAX || usado >= TOTAL;
+    });
+    const [t, s] = desfecho();
+    $('#manchete-t').textContent = t; $('#manchete-s').textContent = s;
+  }
+  $('#decis').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const k = b.closest('.ctr').dataset.k;
+    v[k] = Math.max(0, Math.min(MAX, v[k] + (b.getAttribute('aria-label') === 'Mais' ? 1 : -1)));
+    pintarMesa();
+  });
+  pintarMesa();
+
+  // ── operação: uma hora, dois grupos em paralelo ─────────────────────
+  const pistas = $('#pistas');
+  const LIN = [['Sala 1', 'var(--s1)', 0], ['Corredor', 'var(--co)', 6], ['Sala 2', 'var(--s2)', 7]];
+  const DUR = { 'Sala 1': 6, 'Corredor': 1, 'Sala 2': 6 };
+  pistas.innerHTML = LIN.map(([nome, cor, ini]) => {
+    let blocos = '';
+    for (let g = 0; g < 8; g++) {
+      const t = ini + g * 7.5; if (t >= 60) break;
+      const w = Math.min(DUR[nome], 60 - t);
+      blocos += `<span class="bloco" style="left:${(t / 60) * 100}%;width:${(w / 60) * 100}%;background:${cor}">${DUR[nome] > 2 ? 'G' + (g + 1) : ''}</span>`;
+    }
+    return `<div class="pista"><span>${nome}</span><div class="linha">${blocos}</div></div>`;
+  }).join('') + '<div class="pista"><span></span><div style="display:flex;justify-content:space-between;font:650 11px/1 var(--b);color:var(--noite-low)"><span>0 min</span><span>15</span><span>30</span><span>45</span><span>60</span></div></div>';
+
+  // ── entrega: orçamento e cronograma ─────────────────────────────────
+  const ORC = [
+    ['Recuperação e adequação do pavilhão', 30, 'limpeza, piso, elétrica, iluminação, acessibilidade básica'],
+    ['Cenografia e marcenaria', 40, 'duas salas, corredor com os painéis do labirinto, mesa compartilhada, totem'],
+    ['Tecnologia e equipamentos', 85, 'computadores e telas das estações, painel central, telão, mesa touch, projeção, som, luz, áudio da mesa, peças de reposição'],
+    ['Software e conteúdo das missões', 35, 'o jogo, o cálculo do resultado, o relatório e a ata do grupo'],
+    ['Método, régua e formação', 20, 'roteiros, régua Empretec × arquétipos, formação dos mediadores, manual'],
+    ['Piloto e relatório de abertura', 10, 'sessões de teste com escolas e ajustes'],
+    ['Reserva técnica', 10, 'imprevistos de obra e de compra'],
+  ];
+  const linhasOrc = (lista, max, mais = '') => lista.map(([n, val, d]) => `<div class="orc-l"><b>${n}</b><span>${mais}R$ ${val} mil</span><small>${d}</small><span class="t"><i data-w="${(val / max) * 100}"></i></span></div>`).join('');
+  $('#orc').innerHTML = linhasOrc(ORC, 85);
+  const ORC_AMPLIADO = [
+    ['Mais estações e equipamentos', 30, 'de 6 para 10 postos na Sala de Operação, mesa maior, mais microfones e telas'],
+    ['Adequação das salas para 10 pessoas', 20, 'layout, circulação, ventilação e cenografia revistos após a visita técnica'],
+    ['Software e conteúdo para 10 papéis', 12, 'missões, quebras e cálculo do resultado rebalanceados para grupos maiores'],
+    ['Mediação e formação extra', 5, 'roteiro de mediação para grupos grandes e mais horas de formação'],
+    ['Reserva técnica adicional', 3, 'imprevistos da ampliação'],
+  ];
+  $('#orc-amp').innerHTML = linhasOrc(ORC_AMPLIADO, 85, '+ ');
+  const GANTT = [
+    ['Imersão e levantamento técnico', [1]],
+    ['Missões, quebras e régua', [1, 2]],
+    ['Projeto cenográfico e compras', [2, 3]],
+    ['Recuperação e marcenaria', [3, 4, 5, 6]],
+    ['Software e conteúdo', [3, 4, 5, 6]],
+    ['Montagem e integração', [6, 7]],
+    ['Formação e testes com escolas', [7]],
+    ['Ajustes e inauguração', [8], true],
+  ];
+  $('#gantt').innerHTML = '<div class="gantt-cab"><span></span>' + [1, 2, 3, 4, 5, 6, 7, 8].map((s) => `<span>S${s}</span>`).join('') + '</div>'
+    + GANTT.map(([n, sem, marco]) => `<div class="gantt-l"><b>${n}</b>${[1, 2, 3, 4, 5, 6, 7, 8].map((s) => `<i class="${sem.includes(s) ? (marco ? 'marco' : 'on') : ''}"></i>`).join('')}</div>`).join('');
+
+  // ── revelar ao rolar, barras e navegação ────────────────────────────
+  const obsRv = new IntersectionObserver((ents) => {
+    for (const e of ents) if (e.isIntersecting) {
+      e.target.classList.add('on');
+      $$('[data-w]', e.target).forEach((b) => { if (!b.closest('.passo')) b.style.width = b.dataset.w + '%'; });
+      obsRv.unobserve(e.target);
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  $$('.rv').forEach((el) => obsRv.observe(el));
+
+  const nav = $('#nav'), links = $$('a', nav);
+  const secs = links.map((a) => $(a.getAttribute('href')));
+  const obsNav = new IntersectionObserver((ents) => {
+    for (const e of ents) if (e.isIntersecting) links.forEach((a) => a.classList.toggle('ativo', a.getAttribute('href') === '#' + e.target.id));
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  secs.forEach((s) => obsNav.observe(s));
+  const mostrarNav = () => nav.classList.toggle('vis', scrollY > innerHeight * 0.6);
+  addEventListener('scroll', mostrarNav, { passive: true }); mostrarNav();
+})();
+</script>
+</body>
+</html>
